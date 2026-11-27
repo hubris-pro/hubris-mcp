@@ -31,7 +31,7 @@
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Aimagine-life/hubris-mcp.git"
+    "url": "git+https://github.com/wildbots-dev/hubris-mcp.git"
   },
   "homepage": "https://hubris.pro",
   "dependencies": {

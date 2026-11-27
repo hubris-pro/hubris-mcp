@@ -1,0 +1,33 @@
+# Publishes hubris-mcp to npm when a version tag (e.g. 0.2.1) is pushed.
+# Auth: repository secret NPM_TOKEN. Provenance is signed with the GitHub OIDC token.
+name: Publish to npm
+
+on:
+  push:
+    tags: ['*.*.*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          registry-url: https://registry.npmjs.org
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run build
+      - name: Tag must match package.json version
+        if: github.ref_type == 'tag'
+        run: test "$(node -p "require('./package.json').version")" = "$GITHUB_REF_NAME"
+      - name: The built entry point talks to api.hubris.pro
+        run: grep -q "api.hubris.pro/mcp" dist/index.js
+      - run: npm publish --provenance --access public
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}

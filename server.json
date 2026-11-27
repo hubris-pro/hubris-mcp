@@ -4,7 +4,7 @@
   "description": "OpenAI-compatible LLM gateway for Russia: 500+ models, ruble pricing, balance, chat.",
   "title": "Hubris",
   "repository": {
-    "url": "https://github.com/Aimagine-life/hubris-mcp",
+    "url": "https://github.com/wildbots-dev/hubris-mcp",
     "source": "github"
   },
   "version": "1.1.2",
