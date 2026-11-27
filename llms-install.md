@@ -2,11 +2,11 @@
 
 Hubris MCP is a **hosted** server — there is nothing to build, clone or run locally.
 
-1. Ask the user for a Hubris API key. Keys look like `sk-gw-...` and are created at https://hubris.pw/keys (registration at https://hubris.pw). A key with the "read-only" flag is enough for catalog/balance tools; `chat_complete` needs a normal key with balance.
+1. Ask the user for a Hubris API key. Keys look like `sk-gw-...` and are created at https://hubris.pro/keys (registration at https://hubris.pro). A key with the "read-only" flag is enough for catalog/balance tools; `chat_complete` needs a normal key with balance.
 2. Add a remote server entry to the MCP client configuration:
 
    - **Transport:** Streamable HTTP
-   - **URL:** `https://api.hubris.pw/mcp`
+   - **URL:** `https://api.hubris.pro/mcp`
    - **Header:** `Authorization: Bearer <API key>`
 
    Cline (`cline_mcp_settings.json`):
@@ -16,7 +16,7 @@ Hubris MCP is a **hosted** server — there is nothing to build, clone or run lo
      "mcpServers": {
        "hubris": {
          "type": "streamableHttp",
-         "url": "https://api.hubris.pw/mcp",
+         "url": "https://api.hubris.pro/mcp",
          "headers": {
            "Authorization": "Bearer sk-gw-..."
          }
@@ -28,7 +28,7 @@ Hubris MCP is a **hosted** server — there is nothing to build, clone or run lo
    Claude Code:
 
    ```bash
-   claude mcp add --transport http hubris https://api.hubris.pw/mcp \
+   claude mcp add --transport http hubris https://api.hubris.pro/mcp \
      --header "Authorization: Bearer sk-gw-..."
    ```
 
@@ -37,4 +37,4 @@ Hubris MCP is a **hosted** server — there is nothing to build, clone or run lo
 Notes:
 - Do not use `sse` — the server speaks Streamable HTTP only.
 - Model ids use the full `vendor/model` form (`anthropic/claude-sonnet-5`, `openai/gpt-5.6-luna`); `models_search` returns the exact ids to pass to `chat_complete`.
-- Full documentation: https://hubris.pw/docs/integrations/mcp
+- Full documentation: https://hubris.pro/docs/integrations/mcp

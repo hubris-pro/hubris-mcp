@@ -1,6 +1,6 @@
 {
   "name": "hubris-mcp",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "mcpName": "pw.hubris/hubris-mcp",
   "description": "MCP server for Hubris — an OpenAI-compatible LLM gateway billed in rubles. Catalogue, balance, spending and every kind of model — text, embeddings, rerank, images, speech, transcription, video — over stdio.",
   "license": "MIT",
@@ -33,7 +33,7 @@
     "type": "git",
     "url": "git+https://github.com/Aimagine-life/hubris-mcp.git"
   },
-  "homepage": "https://hubris.pw",
+  "homepage": "https://hubris.pro",
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.29.0"
   },

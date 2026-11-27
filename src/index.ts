@@ -4,7 +4,7 @@
  *
  * Hubris is a hosted service, so the tools themselves run on our side. This
  * package is the local end of that: it declares the tool surface and forwards
- * calls to https://api.hubris.pw/mcp with the caller's key.
+ * calls to https://api.hubris.pro/mcp with the caller's key.
  *
  * With a key, the tool list comes live from the hosted server, so the package
  * never lags behind new tools. Without one — or if the server cannot be
@@ -27,8 +27,8 @@ import {
 
 import { TOOLS } from './tools.js';
 
-const ENDPOINT = process.env.HUBRIS_MCP_URL ?? 'https://api.hubris.pw/mcp';
-const PACKAGE_VERSION = '0.2.0';
+const ENDPOINT = process.env.HUBRIS_MCP_URL ?? 'https://api.hubris.pro/mcp';
+const PACKAGE_VERSION = '0.2.1';
 
 const INSTRUCTIONS = `Hubris is an OpenAI-compatible LLM gateway for the Russian market. It puts around 550 models from every major vendor behind one API billed in rubles, and this server exposes that catalogue, the account balance and the models themselves.
 
@@ -103,7 +103,7 @@ async function callRemote(name: string, args: unknown): Promise<CallToolResult> 
         {
           type: 'text',
           text:
-            'HUBRIS_API_KEY is not set. Create a key at https://hubris.pw/keys and pass it ' +
+            'HUBRIS_API_KEY is not set. Create a key at https://hubris.pro/keys and pass it ' +
             'to this server through the environment. Listing tools works without one; ' +
             'calling them does not.',
         },

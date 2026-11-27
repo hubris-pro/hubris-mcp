@@ -2,16 +2,16 @@
 
 [![Smithery](https://img.shields.io/badge/smithery-hubris%2Fhubris--mcp-orange)](https://smithery.ai/servers/hubris/hubris-mcp) [![npm](https://img.shields.io/npm/v/hubris-mcp)](https://www.npmjs.com/package/hubris-mcp) [![Hubris MCP on mcprush](https://mcprush.com/badge/hubris-mcp/score.svg)](https://mcprush.com/to/hubris-mcp?ref=badge)
 
-[Model Context Protocol](https://modelcontextprotocol.io) server for [Hubris](https://hubris.pw) — an OpenAI-compatible LLM gateway with billing in rubles. Connect Claude Desktop, Claude Code, Cline, Cursor or any other MCP client to a single hosted server and get access to the model catalog, account balance and spending, and every kind of model in it: text, embeddings, rerankers, decision models, images, speech, transcription, video and YouTube transcripts.
+[Model Context Protocol](https://modelcontextprotocol.io) server for [Hubris](https://hubris.pro) — an OpenAI-compatible LLM gateway with billing in rubles. Connect Claude Desktop, Claude Code, Cline, Cursor or any other MCP client to a single hosted server and get access to the model catalog, account balance and spending, and every kind of model in it: text, embeddings, rerankers, decision models, images, speech, transcription, video and YouTube transcripts.
 
 There are two ways in: connect your client straight to the hosted endpoint, or run the stdio server in this repository, which declares the same tools locally and forwards calls to that endpoint. The second is what you want for clients that speak stdio only, and for sandboxes that build from a Dockerfile.
 
 Listing the tools needs no credential; only calling one does. With `HUBRIS_API_KEY` set, the stdio server takes the tool list live from the hosted endpoint, so it never lags behind new tools; without a key it serves the list bundled with the package.
 
-- **Endpoint:** `https://api.hubris.pw/mcp`
+- **Endpoint:** `https://api.hubris.pro/mcp`
 - **Transport:** Streamable HTTP
-- **Auth:** Bearer API key (`sk-gw-...`, create one at [hubris.pw/keys](https://hubris.pw/keys))
-- **Full docs:** [hubris.pw/docs/integrations/mcp](https://hubris.pw/docs/integrations/mcp)
+- **Auth:** Bearer API key (`sk-gw-...`, create one at [hubris.pro/keys](https://hubris.pro/keys))
+- **Full docs:** [hubris.pro/docs/integrations/mcp](https://hubris.pro/docs/integrations/mcp)
 
 ## Tools
 
@@ -80,7 +80,7 @@ In an MCP client config:
 ### Claude Code
 
 ```bash
-claude mcp add --transport http hubris https://api.hubris.pw/mcp \
+claude mcp add --transport http hubris https://api.hubris.pro/mcp \
   --header "Authorization: Bearer sk-gw-..."
 ```
 
@@ -96,7 +96,7 @@ Claude Desktop only speaks stdio, so remote HTTP servers go through the [`mcp-re
       "args": [
         "-y",
         "mcp-remote",
-        "https://api.hubris.pw/mcp",
+        "https://api.hubris.pro/mcp",
         "--transport",
         "http-only",
         "--header",
@@ -117,15 +117,15 @@ Any MCP client with Streamable HTTP transport support:
 | Field | Value |
 | --- | --- |
 | Transport | Streamable HTTP |
-| URL | `https://api.hubris.pw/mcp` |
+| URL | `https://api.hubris.pro/mcp` |
 | Auth header | `Authorization: Bearer sk-gw-...` |
 
-Full connection guide (with client-specific caveats): [hubris.pw/docs/integrations/mcp](https://hubris.pw/docs/integrations/mcp).
+Full connection guide (with client-specific caveats): [hubris.pro/docs/integrations/mcp](https://hubris.pro/docs/integrations/mcp).
 
 ## Security
 
-The Bearer key grants access to your account balance. We recommend creating a dedicated key for MCP at [hubris.pw/keys](https://hubris.pw/keys) so it can be revoked independently of other integrations.
+The Bearer key grants access to your account balance. We recommend creating a dedicated key for MCP at [hubris.pro/keys](https://hubris.pro/keys) so it can be revoked independently of other integrations.
 
 ## About Hubris
 
-Hubris is an OpenAI-compatible LLM gateway for the Russian market — one API key, one ruble-denominated balance, 400+ models. [hubris.pw](https://hubris.pw)
+Hubris is an OpenAI-compatible LLM gateway for the Russian market — one API key, one ruble-denominated balance, 400+ models. [hubris.pro](https://hubris.pro)

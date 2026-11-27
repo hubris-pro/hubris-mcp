@@ -1,7 +1,7 @@
 {
   "mcpServers": {
     "hubris": {
-      "url": "https://api.hubris.pw/mcp",
+      "url": "https://api.hubris.pro/mcp",
       "transport": "streamable-http",
       "headers": {
         "Authorization": "Bearer sk-gw-..."
